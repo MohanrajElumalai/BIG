@@ -1,0 +1,191 @@
+program1: real time sensor data
+
+
+
+num_readings<- 20  
+interval_seconds<- 2 
+cat("Simulating real-time temperature readings...\n")
+for (i in 1:num_readings) {
+  temperature <- round(runif(1, min = 20, max = 25), 2)
+  timestamp <- Sys.time()
+cat(paste0("Timestamp: ", timestamp, " | Temperature: ", temperature, " °C\n"))
+Sys.sleep(interval_seconds)
+}
+
+
+
+
+
+program 2 parse  and display user activity using the jsonlite
+ 
+
+
+if (!requireNamespace("jsonlite", quietly = TRUE)) {
+install.packages("jsonlite")
+}
+
+library(jsonlite)
+
+json_file_path<- "user_activity_logs.json"
+
+if (file.exists(json_file_path)) {
+ 
+user_logs<- fromJSON(json_file_path)
+  
+  cat("Structure of the parsed user activity logs:\n")
+str(user_logs)
+  
+  cat("\nFirst few entries of the user activity logs:\n")
+  print(head(user_logs))
+} else {
+  cat("Error: JSON log file not found at", json_file_path, "\n")
+  }
+
+
+
+program3:Read and analuze a web log csv file
+
+
+R Program — Web Log Analyzer
+library(dplyr)
+weblog <-read.csv("weblog.csv",stringsAsFactors=FALSE)
+page_visits<- weblog %>%
+group_by(page)%>%
+summarise(visits = n())%>%
+  arrange(desc(visits))
+print(page_visits)
+barplot(
+page_visits$visits,
+names.arg=page_visits$page,
+  las =2,# rotate labels
+  col ="skyblue",
+  main ="Number of Visits per Web Page",
+xlab="Web Page",
+ylab="Number of Visits"
+)
+
+
+program4:map like transformation
+
+square_vector<- function(x) 
+{
+
+  x^2
+}
+
+my_numbers<- c(1, 2, 3, 4, 5)
+squared_result<- square_vector(my_numbers)
+print(squared_result)
+
+program5:filter elements from a vector
+
+my_vector <- c(5, 12, 8, 15, 3, 20, 9, 11)
+cat("Original Vector:\n")
+print(my_vector)
+filtered_vector <- my_vector[my_vector > 10]
+cat("\nFiltered Vector (values > 10):\n")
+print(filtered_vector)
+
+
+
+program6:lazy evulation
+
+lazy_computation <- function(expr) {
+  expression_to_run <- substitute(expr)
+  environment_to_run <- parent.frame()
+ function() {
+    eval(expression_to_run, envir = environment_to_run)
+  }
+}
+heavy_calc <- function() {
+  cat("Performing heavy calculation...\n")
+  Sys.sleep(2)
+
+  return(sum(1:10000))
+}
+
+lazy_val <- lazy_computation(heavy_calc())
+cat("The lazy variable has been defined.\n")
+cat("The computation has not run yet.\n")
+result <- lazy_val()
+cat("The computation is now complete.\n")
+cat("The result is:", result, "\n")
+   
+program7:grouping and aggregation operations
+
+
+library(dplyr)
+
+data <- data.frame(
+  Category = c("A", "B", "A", "C", "B", "A", "C", "B"),
+  Value1 = c(10, 15, 12, 18, 20, 11, 22, 16),
+  Value2 = c(5, 7, 6, 9, 8, 5, 10, 7)
+)
+print("Original DataFrame:")
+print(data)
+
+aggregated_data<- data %>%
+group_by(Category) %>%
+summarise(
+    Sum_Value1 = sum(Value1),
+    Mean_Value2 = mean(Value2)
+  )
+print("\nAggregatedDataFrame:")
+print(aggregated_data)
+
+program8:navie bayes classification model using the core package
+
+# Install and load the e1071 package
+# install.packages("e1071")
+library(e1071)
+# 1. Load the iris dataset
+data(iris)
+# 2. Split into training (70%) and testing (30%) sets
+set.seed(123)
+index <- sample(1:nrow(iris), 0.7 * nrow(iris))
+train_data <- iris[index, ]
+test_data  <- iris[-index, ]
+# 3. Train the Naive Bayes model
+model <- naiveBayes(Species ~ ., data = train_data)
+print(model)
+# 4. Predict on the test data
+predictions <- predict(model, test_data)
+# 5. Confusion matrix
+conf_matrix <- table(Predicted = predictions, Actual = test_data$Species)
+cat("\nConfusion Matrix:\n")
+print(conf_matrix)
+# 6. Accuracy
+accuracy <- sum(diag(conf_matrix)) / sum(conf_matrix) * 100
+cat("\nAccuracy:", round(accuracy, 2), "%\n")
+
+
+program9:k-means clustering to the iris dataset
+
+data(iris)
+iris_data<- iris[, -5] 
+
+
+set.seed(123)
+
+
+kmeans_result<- kmeans(iris_data, centers = 3, nstart = 20)
+
+
+print("Cluster assignments for each observation:")
+print(kmeans_result$cluster)
+
+
+print("Cluster centers:")
+print(kmeans_result$centers)
+
+
+
+print("Size of each cluster:")
+print(kmeans_result$size)
+
+
+iris_with_clusters<- cbind(iris, cluster = kmeans_result$cluster)
+print("Iris dataset with cluster assignments:")
+print(head(iris_with_clusters))
+
+
